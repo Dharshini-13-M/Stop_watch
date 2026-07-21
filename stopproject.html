@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container{
+            display: inline-block;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        button{
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stop Watch</h1>
+        <h2 id="display">00:00:00</h2>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="Reset">Reset</button>
+    </div>
+
+    <script>
+        display=document.getElementById("display");
+        start=document.getElementById("start");
+        stop=document.getElementById("stop");
+        reset=document.getElementById("Reset");
+
+        let sec=0;
+        let timer=null;
+
+        function updatedDisplay(){
+            let hours=Math.floor(sec/3600);
+            let minutes=Math.floor((sec%3600)/60);
+            let seconds=sec%60;
+
+            hrs=String(hours).padStart(2,'0');
+            mins=String(minutes).padStart(2,'0');
+            secs=String(seconds).padStart(2,'0');
+
+            display.textContent=hrs+":"+mins+":"+secs;
+        }
+
+        start.addEventListener('click',()=>{
+            if(timer!==null){
+                return;
+            }
+            timer=setInterval(()=>{
+                sec++;
+                updatedDisplay();
+            },1000);
+        });
+
+
+        stop.addEventListener("click", () => {
+            clearInterval(timer);
+            timer=null;
+        });
+
+
+        reset.addEventListener("click",()=>{
+            clearInterval(timer);
+            timer=null;
+            sec=0;
+            updatedDisplay();
+        });
+
+        updatedDisplay();
+
+    </script>
+</body>
+</html>
